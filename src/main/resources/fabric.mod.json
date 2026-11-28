@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "blastred",
+  "version": "${version}",
+  "name": "Blast Protection Red Leggings",
+  "description": "Tints leggings red on any player wearing Blast Protection",
+  "authors": ["User"],
+  "contact": {},
+  "license": "MIT",
+  "environment": "client",
+  "mixins": ["blastred.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "26.3",
+    "java": ">=25"
+  }
+}
