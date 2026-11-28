@@ -24,7 +24,7 @@ public class ArmorFeatureRendererMixin {
     private static final Identifier BLAST_LEGS_ID =
             Identifier.fromNamespaceAndPath("minecraft", "enchantment.blast_protection/legs");
 
-    @Inject(method = "render", at = @At("HEAD"))
+    @Inject(method = {"submit", "render"}, at = @At("HEAD"))
     private void blastred$before(PoseStack poseStack, SubmitNodeCollector collector, int light,
                                  HumanoidRenderState state, float yRot, float xRot, CallbackInfo ci) {
         boolean hasBlast = false;
@@ -46,7 +46,7 @@ public class ArmorFeatureRendererMixin {
         BlastCache.push(hasBlast);
     }
 
-    @Inject(method = "render", at = @At("TAIL"))
+    @Inject(method = {"submit", "render"}, at = @At("TAIL"))
     private void blastred$after(PoseStack poseStack, SubmitNodeCollector collector, int light,
                                 HumanoidRenderState state, float yRot, float xRot, CallbackInfo ci) {
         BlastCache.clear();
